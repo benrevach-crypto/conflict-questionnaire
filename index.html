@@ -480,55 +480,7 @@
     </section>
 
     <!-- Results -->
-    <section id="results-section" class="hidden">
-      <div class="card">
-        <h2>התוצאות שלך</h2>
-        <div class="results-date" id="results-date"></div>
-        <p id="dominant-line" style="font-size:1rem; margin-top:0;"></p>
-        <table class="results-table">
-          <thead>
-            <tr>
-              <th>סגנון</th>
-              <th>ציון (מתוך 12)</th>
-              <th style="width:45%;"></th>
-            </tr>
-          </thead>
-          <tbody id="results-table-body"></tbody>
-        </table>
-        <p class="note">אין סגנון "נכון" או "לא נכון". כל סגנון מתאים למצבים מסוימים. הציון משקף את הנטייה היחסית שלך כפי שבאה לידי ביטוי בתשובותיך.</p>
-      </div>
-
-      <div class="card">
-        <h2>משמעות הסגנונות</h2>
-        <div id="style-cards-container"></div>
-      </div>
-
-      <div class="card">
-        <h2>חמשת הסגנונות</h2>
-        <p style="font-size:0.94rem; color:#334155; margin-top:0;">
-          הסגנונות נפרשים על שני צירים: כמה דואגים לאינטרסים שלי, וכמה דואגים לאינטרסים של האחר.
-        </p>
-        <div class="model-diagram">
-          <div class="axis-y">דאגה לאינטרסים שלי</div>
-          <div class="model-grid">
-            <div class="model-cell c-collab">שיתוף פעולה</div>
-            <div class="model-cell c-compete">תחרותיות</div>
-            <div class="model-cell c-compromise">התפשרות</div>
-            <div class="model-cell c-accom">וותרנות</div>
-            <div class="model-cell c-avoid">הימנעות</div>
-          </div>
-          <div class="axis-x">דאגה לאינטרסים של האחר</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="btn-row">
-          <button class="btn secondary" id="retake-btn" type="button">מילוי מחדש</button>
-          <button class="btn secondary" id="home-btn" type="button">חזרה להנחיות</button>
-        </div>
-        <p class="note">התוצאות מחושבות בדפדפן שלך בלבד ולא נשמרות או נשלחות לשום מקום.</p>
-      </div>
-    </section>
+    <section id="results-section" class="hidden"></section>
   </div>
 
   <script>
@@ -633,6 +585,56 @@
 
     if (typeof document !== "undefined") {
       const answers = {};
+      // Mount the report only after a complete submission.
+      const RESULTS_HTML = `
+      <div class="card">
+        <h2>התוצאות שלך</h2>
+        <div class="results-date" id="results-date"></div>
+        <p id="dominant-line" style="font-size:1rem; margin-top:0;"></p>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>סגנון</th>
+              <th>ציון (מתוך 12)</th>
+              <th style="width:45%;"></th>
+            </tr>
+          </thead>
+          <tbody id="results-table-body"></tbody>
+        </table>
+        <p class="note">אין סגנון "נכון" או "לא נכון". כל סגנון מתאים למצבים מסוימים. הציון משקף את הנטייה היחסית שלך כפי שבאה לידי ביטוי בתשובותיך.</p>
+      </div>
+
+      <div class="card">
+        <h2>משמעות הסגנונות</h2>
+        <div id="style-cards-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>חמשת הסגנונות</h2>
+        <p style="font-size:0.94rem; color:#334155; margin-top:0;">
+          הסגנונות נפרשים על שני צירים: כמה דואגים לאינטרסים שלי, וכמה דואגים לאינטרסים של האחר.
+        </p>
+        <div class="model-diagram">
+          <div class="axis-y">דאגה לאינטרסים שלי</div>
+          <div class="model-grid">
+            <div class="model-cell c-collab">שיתוף פעולה</div>
+            <div class="model-cell c-compete">תחרותיות</div>
+            <div class="model-cell c-compromise">התפשרות</div>
+            <div class="model-cell c-accom">וותרנות</div>
+            <div class="model-cell c-avoid">הימנעות</div>
+          </div>
+          <div class="axis-x">דאגה לאינטרסים של האחר</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row">
+          <button class="btn secondary" id="retake-btn" type="button">מילוי מחדש</button>
+          <button class="btn secondary" id="home-btn" type="button">חזרה להנחיות</button>
+        </div>
+        <p class="note">התוצאות מחושבות בדפדפן שלך בלבד ולא נשמרות או נשלחות לשום מקום.</p>
+      </div>
+      `;
 
       function renderQuestions() {
         const container = document.getElementById("questions-container");
@@ -672,6 +674,9 @@
       }
 
       function showSection(id) {
+        if (id !== "results-section") {
+          document.getElementById("results-section").replaceChildren();
+        }
         ["intro-section", "quiz-section", "results-section"].forEach((s) => {
           document.getElementById(s).classList.toggle("hidden", s !== id);
         });
@@ -694,6 +699,16 @@
           return;
         }
         const scores = computeScores(answers);
+        const results = document.getElementById("results-section");
+        results.innerHTML = RESULTS_HTML;
+        document.getElementById("retake-btn").addEventListener("click", () => {
+          resetQuiz();
+          showSection("quiz-section");
+        });
+        document.getElementById("home-btn").addEventListener("click", () => {
+          resetQuiz();
+          showSection("intro-section");
+        });
         renderReport(scores);
         showSection("results-section");
       }
@@ -742,11 +757,6 @@
         document.getElementById("start-btn").addEventListener("click", () => showSection("quiz-section"));
         document.getElementById("back-btn").addEventListener("click", () => showSection("intro-section"));
         document.getElementById("calc-btn").addEventListener("click", calculateResults);
-        document.getElementById("retake-btn").addEventListener("click", () => {
-          resetQuiz();
-          showSection("quiz-section");
-        });
-        document.getElementById("home-btn").addEventListener("click", () => showSection("intro-section"));
       });
     }
   </script>
