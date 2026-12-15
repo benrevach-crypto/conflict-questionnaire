@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שאלון סגנונות התמודדות בקונפליקט - Thomas &amp; Kilmann</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+
+    header.app-header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    header.app-header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .badge-anon {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .info-box p, .info-box ul {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .info-box ul {
+      padding-right: 20px;
+    }
+
+    .info-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Model diagram */
+    .model-diagram {
+      position: relative;
+      margin: 10px auto 4px;
+      max-width: 560px;
+      padding: 34px 46px 40px 20px;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .model-cell {
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+    }
+
+    .model-cell.c-compete { background: #f8d7da; color: #842029; grid-column: 2; grid-row: 1; }
+    .model-cell.c-collab { background: #e2d9f3; color: #4c3a78; grid-column: 1; grid-row: 1; }
+    .model-cell.c-compromise { background: #d7ecf3; color: #1f5f6e; grid-column: 1 / 3; grid-row: 2; max-width: 50%; justify-self: center; width: 100%; }
+    .model-cell.c-avoid { background: #fdeeda; color: #8a5a19; grid-column: 2; grid-row: 3; }
+    .model-cell.c-accom { background: #d8e6f5; color: #2b4f77; grid-column: 1; grid-row: 3; }
+
+    .axis-y {
+      position: absolute;
+      top: 30px;
+      bottom: 36px;
+      right: 8px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .axis-x {
+      position: absolute;
+      right: 46px;
+      left: 20px;
+      bottom: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 26px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: #16307a; }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn.secondary:hover { background: var(--primary-light); }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      padding: 10px 0 14px;
+    }
+
+    .progress-track {
+      background: var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Questions */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-card.answered {
+      border-color: var(--primary-border);
+    }
+
+    .q-number {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 0.97rem;
+      text-align: right;
+      width: 100%;
+      background: #ffffff;
+      font-family: inherit;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .q-option:hover {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .q-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .q-letter {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 1px;
+    }
+
+    .q-option.selected .q-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .warning-box {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    /* Results */
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+
+    .results-table th, .results-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    .results-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .results-table tr.dominant td {
+      background: #f0fdf4;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      background: var(--border);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      min-width: 140px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .style-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .style-card.dominant {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .style-card h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.05rem;
+    }
+
+    .style-card .style-score {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .style-card .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .style-card .cols { grid-template-columns: 1fr; }
+    }
+
+    .style-card .col h4 {
+      margin: 0 0 6px 0;
+      font-size: 0.92rem;
+    }
+
+    .style-card .col.pros h4 { color: #166534; }
+    .style-card .col.cons h4 { color: #991b1b; }
+
+    .style-card .col p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    .dominant-badge {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .results-date {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 16px; }
+      header.app-header { padding: 22px 20px; }
+      header.app-header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <span class="badge-anon">התשובות לא נשמרות ולא נשלחות לאף אחד</span>
+      <h1>שאלון סגנונות התמודדות בקונפליקט</h1>
+      <p>על פי Kilmann &amp; Thomas</p>
+    </header>
+
+    <!-- Intro -->
+    <section id="intro-section">
+      <div class="card">
+        <h2>הוראות</h2>
+        <div class="info-box">
+          <p>
+            בשאלון שלפניך 30 זוגות משפטים המתארים דרכי התנהגות אפשריות במצבי קונפליקט ומשא ומתן.
+            לגבי כל זוג עליך להחליט איזה משפט מהשניים מתאים יותר לדרך הפעולה בה היית נוהג.
+          </p>
+        </div>
+        <div class="info-box">
+          <p>
+            אתה עשוי למצוא זוגות משפטים ששניהם מתארים תגובות האופייניות לך באותה מידה, או ששניהם אינם מאפיינים אותך באותה מידה.
+            אל תדלג עליהם. החלט ובחר בכל זאת באחד מהם.
+          </p>
+        </div>
+        <p class="note">בסוף השאלון תקבל פרופיל של חמשת סגנונות ההתמודדות עם קונפליקט, עם החוזקות והאתגרים של כל סגנון.</p>
+      </div>
+
+      <div class="card">
+        <h2>חמשת הסגנונות</h2>
+        <p style="font-size:0.94rem; color:#334155; margin-top:0;">
+          הסגנונות נפרשים על שני צירים: כמה דואגים לאינטרסים שלי, וכמה דואגים לאינטרסים של האחר.
+        </p>
+        <div class="model-diagram">
+          <div class="axis-y">דאגה לאינטרסים שלי</div>
+          <div class="model-grid">
+            <div class="model-cell c-collab">שיתוף פעולה</div>
+            <div class="model-cell c-compete">תחרותיות</div>
+            <div class="model-cell c-compromise">התפשרות</div>
+            <div class="model-cell c-accom">וותרנות</div>
+            <div class="model-cell c-avoid">הימנעות</div>
+          </div>
+          <div class="axis-x">דאגה לאינטרסים של האחר</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="btn" id="start-btn" type="button">להתחלת השאלון</button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz-section" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">0 מתוך 30</div>
+      </div>
+      <div id="questions-container"></div>
+      <div class="warning-box" id="warning-box"></div>
+      <div class="card">
+        <div class="btn-row">
+          <button class="btn" id="calc-btn" type="button">לחישוב התוצאות</button>
+          <button class="btn secondary" id="back-btn" type="button">חזרה להנחיות</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results-section" class="hidden">
+      <div class="card">
+        <h2>התוצאות שלך</h2>
+        <div class="results-date" id="results-date"></div>
+        <p id="dominant-line" style="font-size:1rem; margin-top:0;"></p>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>סגנון</th>
+              <th>ציון (מתוך 12)</th>
+              <th style="width:45%;"></th>
+            </tr>
+          </thead>
+          <tbody id="results-table-body"></tbody>
+        </table>
+        <p class="note">אין סגנון "נכון" או "לא נכון". כל סגנון מתאים למצבים מסוימים. הציון משקף את הנטייה היחסית שלך כפי שבאה לידי ביטוי בתשובותיך.</p>
+      </div>
+
+      <div class="card">
+        <h2>משמעות הסגנונות</h2>
+        <div id="style-cards-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row">
+          <button class="btn secondary" id="retake-btn" type="button">מילוי מחדש</button>
+          <button class="btn secondary" id="home-btn" type="button">חזרה להנחיות</button>
+        </div>
+        <p class="note">התוצאות מחושבות בדפדפן שלך בלבד ולא נשמרות או נשלחות לשום מקום.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STYLES = [
+      {
+        key: "collab",
+        name: "שיתוף פעולה",
+        alias: "שת\"פ",
+        color: "#7c5cbf",
+        pros: "מחפש פתרון שממלא את הצרכים של שני הצדדים במלואם. מתאים כשהנושא חשוב לשניכם, כשצריך פתרון יצירתי, וכשרוצים לבנות אמון ומחויבות לטווח הארוך.",
+        cons: "דורש זמן, אנרגיה ושיתוף פעולה אמיתי משני הצדדים. פחות מתאים כשצריך החלטה מהירה או כשהנושא שולי."
+      },
+      {
+        key: "compete",
+        name: "תחרותיות",
+        alias: "שלטנות",
+        color: "#c0392b",
+        pros: "אפקטיבי כשצריך החלטה מהירה, במצבי חירום, או כשמאכפים כלל חשוב גם כשהוא לא פופולרי. מכוון תוצאה ומשימה.",
+        cons: "עלול לפגוע ביחסים ובמוטיבציה של הצד השני, להיתפס כעוין ולא קשוב, ולסגור בפניכם מידע ורעיונות שיש רק לצד השני."
+      },
+      {
+        key: "compromise",
+        name: "התפשרות",
+        alias: "פשרה",
+        color: "#2a7f8f",
+        pros: "פתרון ביניים מהיר כששני הצדדים שווים בכוחם והזמן קצר. שימושי כגיבוי כששיתוף פעולה לא מצליח, ובדרך כלל שומר על יחסי עבודה תקינים.",
+        cons: "שני הצדדים מוותרים על משהו, ולעיתים מתקבל פתרון בינוני שאף אחד לא מרוצה ממנו. עלול לטפל בסימפטום ולא בבעיה עצמה."
+      },
+      {
+        key: "accom",
+        name: "וותרנות",
+        alias: "",
+        color: "#3b6ea5",
+        pros: "מתאים כשהנושא חשוב לצד השני הרבה יותר מאשר לכם, כשרוצים לשמור על הרמוניה ביחסים, או כשמגלים שדווקא טעיתם. צובר כרטיסי אשראי חברתיים לעתיד.",
+        cons: "כשהופך להרגל, הצרכים שלכם לא מתמלאים, ואתם עלולים להיתפס כחלשים או לא רלוונטיים ולצבור תסכול לאורך זמן."
+      },
+      {
+        key: "avoid",
+        name: "הימנעות",
+        alias: "",
+        color: "#b07d2b",
+        pros: "נכון כשהנושא שולי, כשהסיכוי להשיג את רצונכם קטן, כשצריך לתת לצדדים להירגע, או כשדחייה מאפשרת לטפל בנושא בעת מתאימה יותר.",
+        cons: "בעיות לרוב לא נפתרות מעצמן. הימנעות קבועה עלולה להיתפס כחוסר אכפתיות, להרחיק אתכם מהפתרון הרצוי, ולתת לבעיה להתפוצץ מאוחר יותר."
+      }
+    ];
+
+    // 30 זוגות משפטים. לכל זוג: המשפטים א' וב' והסגנון שכל אחד מהם מקדם.
+    const QUESTIONS = [
+      { a: "קיימים מקרים בהם אני מניח לאחרים את הסמכות והאחריות לפתרון הבעיה.", b: "במקום לדון על אותם נושאים בהם איננו מסכימים, אני מנסה להדגיש אותם נושאים בהם שנינו תמימי דעים.", aStyle: "avoid", bStyle: "accom" },
+      { a: "אני מנסה למצוא נוסחת פשרה.", b: "אני מנסה לעסוק בכל העניינים והבעיות המעסיקים את שנינו.", aStyle: "compromise", bStyle: "collab" },
+      { a: "אני בד\"כ דבק בתקיפות במטרותיי.", b: "אני מנסה לפייס את הצד השני ולהתחשב ברגשותיו ולשמור על יחסים תקינים ביננו.", aStyle: "compete", bStyle: "accom" },
+      { a: "אני מנסה למצוא נוסחת פשרה.", b: "לעיתים אני מוותר על רצונותיי לטובת רצונותיו של הצד שכנגד.", aStyle: "compromise", bStyle: "accom" },
+      { a: "אני מבקש לעיתים קרובות את עזרתו של אדם אחר במציאת הדרך לפתרון הבעיה.", b: "אני משתדל לעשות כל מה שניתן בכדי למנוע מתחים מיותרים.", aStyle: "collab", bStyle: "avoid" },
+      { a: "אני משתדל להימנע מלגרום אי נעימות לעצמי.", b: "אני מנסה לעשות הכול בכדי לזכות בניצחון.", aStyle: "avoid", bStyle: "compete" },
+      { a: "אני מנסה לדחות את הטיפול בבעיה עד אשר אוכל להתפנות לשקול אותה באופן יסודי.", b: "אני מוותר על נקודות מסוימות כדי להשיג בתמורתן הישגים בנקודות אחרות.", aStyle: "avoid", bStyle: "compromise" },
+      { a: "אני בד\"כ דבק בתקיפות בעמדתי.", b: "אני מנסה להעלות את כל הנושאים והבעיות באופן גלוי ופתוח 'על השולחן'.", aStyle: "compete", bStyle: "collab" },
+      { a: "אני משתדל לעשות את כל מה שניתן בכדי למנוע מתחים מיותרים.", b: "אני מנסה לעשות הכול בכדי לזכות בניצחון.", aStyle: "avoid", bStyle: "compete" },
+      { a: "אני דבק בתקיפות בעמדותיי.", b: "אני מנסה למצוא נוסחת פשרה.", aStyle: "compete", bStyle: "compromise" },
+      { a: "אני מנסה להעלות את כל הנושאים והבעיות באופן גלוי ופתוח 'על השולחן'.", b: "אני מנסה לפייס את הצד השני ולהתחשב ברגשותיו ולשמור על יחסים תקינים ביננו.", aStyle: "collab", bStyle: "accom" },
+      { a: "אני לפעמים נמנע מלנקוט בעמדות אשר עלולות לגרום לחילוקי דעות.", b: "אאפשר לו לדבוק בכמה מעמדותיו אם הוא יאפשר לי לדבוק בכמה מעמדותיי שלי.", aStyle: "avoid", bStyle: "compromise" },
+      { a: "אני מציע פתרון ביניים: משהו באמצע ביני ובין דעותיו.", b: "אני לוחץ שעמדותיי תתקבלנה.", aStyle: "compromise", bStyle: "compete" },
+      { a: "אני מציג בפניו את דעותיי ומבקש ממנו להציג את דעותיו בפני.", b: "אני מתאמץ להוכיח את ההיגיון והיתרונות בעמדותיי.", aStyle: "collab", bStyle: "compete" },
+      { a: "אני מנסה לפייס את הצד השני ולהתחשב ברגשותיו ולשמור על יחסים תקינים ביננו.", b: "אני משתדל לעשות כל מה שניתן בכדי למנוע מתיחויות.", aStyle: "accom", bStyle: "avoid" },
+      { a: "אני משתדל לא לפגוע ברגשותיו של הצד השני.", b: "אני מנסה לשכנע את הצד השני כי לעמדותיי יש יתרונות וערך רב.", aStyle: "accom", bStyle: "compete" },
+      { a: "אני בד\"כ דבק בתקיפות במטרותיי.", b: "אני משתדל לעשות כל מה שניתן כדי למנוע מתיחויות.", aStyle: "compete", bStyle: "avoid" },
+      { a: "אסכים שהצד השני יחזיק בעמדותיו אם אדע שהדבר יגרום לו סיפוק רב.", b: "אהיה מוכן לקבל חלק מעמדותיו של הצד השני, אם הוא יהיה מוכן לקבל חלק מעמדותיי.", aStyle: "accom", bStyle: "compromise" },
+      { a: "אני מנסה להעלות את כל הנושאים והבעיות באופן גלוי ופתוח 'על השולחן'.", b: "אני מנסה לדחות את הטיפול בבעיה עד אשר אוכל להתפנות לשקול אותה באופן יסודי.", aStyle: "collab", bStyle: "avoid" },
+      { a: "אני משתדל ללבן ללא שהיות את ההבדלים שבינינו.", b: "אני מנסה להגיע לפתרון שיתן את הצירוף ההוגן של הרווחים וההפסדים עבור שנינו.", aStyle: "collab", bStyle: "compromise" },
+      { a: "בגישתי למשא ומתן אני משתדל להתחשב ברצונותיו של הצד השני.", b: "אני תמיד נוטה לקיים דיון פתוח וישיר בבעיה.", aStyle: "accom", bStyle: "collab" },
+      { a: "אני מנסה למצוא פתרון ביניים בין עמדתי לבין עמדת הצד שכנגד.", b: "אני מבטא ומדגיש בתקיפות את רצונותיי.", aStyle: "compromise", bStyle: "compete" },
+      { a: "אני לעיתים קרובות דואג למילוי משאלות שנינו.", b: "קיימים מקרים בהם אני מניח לאחרים את הסמכות והאחריות לפתרון הבעיה.", aStyle: "collab", bStyle: "avoid" },
+      { a: "אם עמדתו של הצד שכנגד נראית לי מאוד חשובה לו, הייתי משתדל ללכת לקראתו.", b: "אני משתדל להגיע לכך שניישב את הבעיה בינינו על ידי פשרה.", aStyle: "accom", bStyle: "compromise" },
+      { a: "אני משתדל להוכיח את ההיגיון והיתרונות שבעמדותיי.", b: "אני משתדל להתחשב ברצונותיו של הצד השני.", aStyle: "compete", bStyle: "accom" },
+      { a: "אני מציע את הפתרון שבאמצע, משהו בין עמדותיי לבין עמדות הצד שכנגד.", b: "אני כמעט תמיד מחפש את הדרך לספק את רצונות שנינו.", aStyle: "compromise", bStyle: "collab" },
+      { a: "אני נמנע לעיתים מלנקוט בעמדה שעלולה לעורר חילוקי דעות.", b: "אסכים שהצד שכנגד יחזיק בעמדותיו אם אדע שהדבר יגרום לו סיפוק רב.", aStyle: "avoid", bStyle: "accom" },
+      { a: "אני בד\"כ דבק בתקיפות במטרותיי.", b: "אני מבקש לעיתים קרובות את עזרתו של אדם אחר במציאת הדרך לפתרון הבעיה.", aStyle: "compete", bStyle: "collab" },
+      { a: "אני מציע את הפתרון שבאמצע, משהו בין עמדותיי לבין עמדות הצד שכנגד.", b: "אני חש כי חילוקי דעות אינם בהכרח שווים שנהיה מוטרדים בגללם.", aStyle: "compromise", bStyle: "avoid" },
+      { a: "אני משתדל לא לפגוע ברגשותיו של הצד השני.", b: "אני תמיד משתף את הצד השני בכל צדדי הבעיה כדי שנוכל להגיע יחדיו לפתרון.", aStyle: "accom", bStyle: "collab" }
+    ];
+
+    const MAX_PER_STYLE = 12;
+
+    function computeScores(answerMap) {
+      const scores = {};
+      STYLES.forEach((s) => { scores[s.key] = 0; });
+      QUESTIONS.forEach((q, i) => {
+        const ans = answerMap[i];
+        if (ans === "a") scores[q.aStyle]++;
+        else if (ans === "b") scores[q.bStyle]++;
+      });
+      return scores;
+    }
+
+    function dominantStyles(scores) {
+      const max = Math.max(...STYLES.map((s) => scores[s.key]));
+      return STYLES.filter((s) => scores[s.key] === max).map((s) => s.key);
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { STYLES, QUESTIONS, MAX_PER_STYLE, computeScores, dominantStyles };
+    }
+
+    if (typeof document !== "undefined") {
+      const answers = {};
+
+      function renderQuestions() {
+        const container = document.getElementById("questions-container");
+        container.innerHTML = "";
+        QUESTIONS.forEach((q, i) => {
+          const item = document.createElement("div");
+          item.className = "q-card";
+          item.id = `q-card-${i}`;
+          item.innerHTML = `
+            <div class="q-number">שאלה ${i + 1} מתוך ${QUESTIONS.length}</div>
+            <div class="q-options">
+              <button type="button" class="q-option" id="opt-${i}-a" onclick="selectAnswer(${i}, 'a')">
+                <span class="q-letter">א</span><span>${q.a}</span>
+              </button>
+              <button type="button" class="q-option" id="opt-${i}-b" onclick="selectAnswer(${i}, 'b')">
+                <span class="q-letter">ב</span><span>${q.b}</span>
+              </button>
+            </div>`;
+          container.appendChild(item);
+        });
+      }
+
+      function selectAnswer(i, choice) {
+        answers[i] = choice;
+        document.getElementById(`opt-${i}-a`).classList.toggle("selected", choice === "a");
+        document.getElementById(`opt-${i}-b`).classList.toggle("selected", choice === "b");
+        document.getElementById(`q-card-${i}`).classList.add("answered");
+        document.getElementById("warning-box").style.display = "none";
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const count = Object.keys(answers).length;
+        const pct = Math.round((count / QUESTIONS.length) * 100);
+        document.getElementById("progress-fill").style.width = pct + "%";
+        document.getElementById("progress-text").textContent = `${count} מתוך ${QUESTIONS.length}`;
+      }
+
+      function showSection(id) {
+        ["intro-section", "quiz-section", "results-section"].forEach((s) => {
+          document.getElementById(s).classList.toggle("hidden", s !== id);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetQuiz() {
+        Object.keys(answers).forEach((k) => delete answers[k]);
+        renderQuestions();
+        updateProgress();
+      }
+
+      function calculateResults() {
+        const missing = QUESTIONS.map((q, i) => i).filter((i) => !answers[i]);
+        if (missing.length > 0) {
+          const wb = document.getElementById("warning-box");
+          wb.textContent = `עדיין לא נענו ${missing.length} שאלות: ${missing.map((i) => i + 1).join(", ")}`;
+          wb.style.display = "block";
+          document.getElementById(`q-card-${missing[0]}`).scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        const scores = computeScores(answers);
+        renderReport(scores);
+        showSection("results-section");
+      }
+
+      function renderReport(scores) {
+        const domKeys = dominantStyles(scores);
+        const domNames = STYLES.filter((s) => domKeys.includes(s.key)).map((s) => s.name);
+        document.getElementById("results-date").textContent =
+          "תאריך מילוי: " + new Date().toLocaleDateString("he-IL");
+        document.getElementById("dominant-line").innerHTML =
+          "הסגנון הדומיננטי שלך: <strong>" + domNames.join(" ו") + "</strong>";
+
+        const tbody = document.getElementById("results-table-body");
+        tbody.innerHTML = "";
+        STYLES.forEach((s) => {
+          const tr = document.createElement("tr");
+          if (domKeys.includes(s.key)) tr.className = "dominant";
+          const pct = Math.round((scores[s.key] / MAX_PER_STYLE) * 100);
+          tr.innerHTML = `
+            <td>${s.name}</td>
+            <td>${scores[s.key]}</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${s.color};"></div></div></td>`;
+          tbody.appendChild(tr);
+        });
+
+        const container = document.getElementById("style-cards-container");
+        container.innerHTML = "";
+        STYLES.forEach((s) => {
+          const card = document.createElement("div");
+          card.className = "style-card" + (domKeys.includes(s.key) ? " dominant" : "");
+          const alias = s.alias ? ` (${s.alias})` : "";
+          const badge = domKeys.includes(s.key) ? '<span class="dominant-badge">דומיננטי</span>' : "";
+          card.innerHTML = `
+            <h3>${s.name}${alias}${badge}</h3>
+            <div class="style-score">הציון שלך בסגנון זה: ${scores[s.key]} מתוך ${MAX_PER_STYLE}</div>
+            <div class="cols">
+              <div class="col pros"><h4>יתרונות</h4><p>${s.pros}</p></div>
+              <div class="col cons"><h4>חסרונות / אתגרים</h4><p>${s.cons}</p></div>
+            </div>`;
+          container.appendChild(card);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderQuestions();
+        document.getElementById("start-btn").addEventListener("click", () => showSection("quiz-section"));
+        document.getElementById("back-btn").addEventListener("click", () => showSection("intro-section"));
+        document.getElementById("calc-btn").addEventListener("click", calculateResults);
+        document.getElementById("retake-btn").addEventListener("click", () => {
+          resetQuiz();
+          showSection("quiz-section");
+        });
+        document.getElementById("home-btn").addEventListener("click", () => showSection("intro-section"));
+      });
+    }
+  </script>
+</body>
+</html>
